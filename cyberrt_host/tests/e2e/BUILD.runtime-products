@@ -1,0 +1,9 @@
+load("@wheelos_core//runtime:runtime.bzl", "runtime_product")
+
+runtime_product(
+    name = "combined_runtime",
+    modules = [
+        "@sensor_infra//:vanjeelidar",
+        "@whl_fast_lio2//modules/fast_lio2",
+    ],
+)

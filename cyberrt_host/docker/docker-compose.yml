@@ -1,0 +1,37 @@
+services:
+  core-dev:
+    image: "${CORE_IMAGE:?Run docker/enter_container.sh}"
+    user: "0:0"
+    entrypoint: ["/bin/bash", "/usr/local/bin/core-entrypoint"]
+    labels:
+      io.wheelos.core.cache: "${CORE_CACHE_DIR:?Run docker/enter_container.sh}"
+      io.wheelos.core.output: "${CORE_OUTPUT_DIR:?Run docker/enter_container.sh}"
+      io.wheelos.core.gid: "${HOST_GID:?Run docker/enter_container.sh}"
+    environment:
+      HOST_UID: "${HOST_UID:?Run docker/enter_container.sh}"
+      HOST_GID: "${HOST_GID:?Run docker/enter_container.sh}"
+      HOME: /home/tester
+      PATH: /workspace/scripts/testing:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      PYTHONUSERBASE: /opt/python-userbase
+    volumes:
+      - ..:/workspace
+      - "${CORE_HOME_DIR:?Run docker/enter_container.sh}:/home/tester"
+      - "${CORE_OUTPUT_DIR:?Run docker/enter_container.sh}:/cache/output"
+      - "${CORE_CACHE_DIR:?Run docker/enter_container.sh}/repository:/cache/repository"
+      - "${CORE_CACHE_DIR:?Run docker/enter_container.sh}/disk:/cache/disk"
+      - "${CORE_CACHE_DIR:?Run docker/enter_container.sh}/distdir:/cache/distdir"
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    ipc: private
+    shm_size: ${SHM_SIZE:-1g}
+    security_opt:
+      - seccomp=unconfined
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/core-container-initialized"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1

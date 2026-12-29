@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "cyberrt_host"
+message: "If you use cyberrt_host in research or software, please cite this repository and upstream Apollo Cyber RT / wheelos_core."
+type: software
+authors:
+  - name: "cyberrt_host contributors"
+  - name: "WheelOS contributors"
+version: "1.0"
+abstract: "Standalone Bazel-built Cyber RT host runtime for C++17 and Python 3.12 autonomous systems (Ubuntu 24.04 ARM64 / Jetson Orin)."
+keywords:
+  - Cyber RT
+  - cyberrt_host
+  - middleware
+  - Bazel
+  - autonomous systems
