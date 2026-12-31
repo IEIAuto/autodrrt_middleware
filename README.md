@@ -1,6 +1,8 @@
 # AutoDRRT Middleware (`autodrrt_middleware`)
 
-Shared middleware and optimized Autoware/Cyber RT runtime stacks for **AutoDRRT 4.0** across x86_64, NVIDIA Jetson Orin/Thor, and Horizon Journey 6 (J6) platforms.
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+Shared middleware and optimized Autoware / Cyber RT runtime stacks for **AutoDRRT 4.0** across x86_64, NVIDIA Jetson Orin/Thor, and Horizon Journey 6 (J6) platforms.
 
 ## Repository Layout
 
@@ -22,6 +24,18 @@ Standalone native Linux distribution of **Cyber RT** (derived from Apollo Cyber 
 
 - Build & usage guide: [`cyberrt_host/README.md`](cyberrt_host/README.md)
 - `cyberrt_host/COLCON_IGNORE` is included so `colcon build` skips this Bazel project while building `autoware_opt/`.
+
+## Quick Start
+
+```bash
+# Build autoware_opt with colcon (ROS 2 Humble)
+source /opt/ros/humble/setup.bash
+colcon build --base-paths autoware_opt --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release
+
+# Or build cyberrt_host standalone with Bazel 8.8.1 (omit --config=arm64 on x86_64)
+cd cyberrt_host
+bazel build --config=ci --config=arm64 //:core
+```
 
 ## Maintainer Team
 
