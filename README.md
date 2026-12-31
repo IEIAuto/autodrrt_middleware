@@ -1,5 +1,7 @@
 # AutoDRRT Middleware (`autodrrt_middleware`)
 
+This repository is a sub-repository of [AutoDRRT](https://github.com/IEIAuto/AutoDRRT).
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 Shared middleware and optimized Autoware / ROS 2 / Cyber RT runtime stacks for **AutoDRRT 4.0** across x86_64, NVIDIA Jetson Orin/Thor, and Horizon Journey 6 (J6) platforms.
@@ -17,9 +19,7 @@ autodrrt_middleware/
 │       ├── eclipse-cyclonedds/   # Patched CycloneDDS
 │       ├── ros2/                 # Patched ROS 2 components
 │       └── extra/                # Additional ROS 2 / Navigation2 / DDS dependencies
-├── cyberrt_host/                 # Standalone Cyber RT host runtime (Bazel 8.8.1, INTRA/SHM/Iceoryx/Fast-DDS RTPS/NVMM zero-copy, COLCON_IGNORE)
-└── .github/
-    └── CODEOWNERS                # * @IEIAuto/maintainers
+└── cyberrt_host/                 # Standalone Cyber RT host runtime (Bazel 8.8.1, INTRA/SHM/Iceoryx/Fast-DDS RTPS/NVMM zero-copy, COLCON_IGNORE)
 ```
 
 ## Components
@@ -52,7 +52,3 @@ bazel build --config=ci --config=arm64 //:core
 ```
 
 For building `ros2_opt/` (fault-tolerant ROS 2 & distributed launch), see [`ros2_opt/README.md`](ros2_opt/README.md) and [`ros2_opt/src/distributed_compute/autoware-distributed-parallel-humble/README.md`](ros2_opt/src/distributed_compute/autoware-distributed-parallel-humble/README.md).
-
-## Maintainer Team
-
-Owned by `@IEIAuto/maintainers` (see [`.github/CODEOWNERS`](.github/CODEOWNERS)). All changes must be submitted via feature branches and Pull Requests.

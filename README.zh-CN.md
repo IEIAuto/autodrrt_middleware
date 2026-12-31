@@ -1,5 +1,7 @@
 # AutoDRRT 中间件与基础环境层（`autodrrt_middleware`）
 
+本仓库为 [AutoDRRT](https://github.com/IEIAuto/AutoDRRT) 的子仓库。
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 面向 **AutoDRRT 4.0** 的跨平台中间件与优化版基础运行栈仓库，整合优化版 Autoware、分布式与容错 ROS 2 / DDS 栈以及独立版 Cyber RT，支持 x86_64、NVIDIA Jetson Orin / Thor 与地平线征程 6（J6）平台。
@@ -17,9 +19,7 @@ autodrrt_middleware/
 │       ├── eclipse-cyclonedds/   # 容错优化版 CycloneDDS
 │       ├── ros2/                 # 容错优化版 ROS 2 组件
 │       └── extra/                # 配套 ROS 2 / Navigation2 / DDS 依赖
-├── cyberrt_host/                 # 独立宿主机版 Cyber RT 运行时（Bazel 8.8.1，支持 INTRA/SHM/Iceoryx/Fast-DDS RTPS/Orin NVMM 零拷贝，已加 COLCON_IGNORE）
-└── .github/
-    └── CODEOWNERS                # * @IEIAuto/maintainers
+└── cyberrt_host/                 # 独立宿主机版 Cyber RT 运行时（Bazel 8.8.1，支持 INTRA/SHM/Iceoryx/Fast-DDS RTPS/Orin NVMM 零拷贝，已加 COLCON_IGNORE）
 ```
 
 ## 核心组件
@@ -52,7 +52,3 @@ bazel build --config=ci --config=arm64 //:core
 ```
 
 容错 ROS 2 与多 SoC 分布式计算配置请参见 [`ros2_opt/README.md`](ros2_opt/README.md) 与 [`ros2_opt/src/distributed_compute/autoware-distributed-parallel-humble/README.md`](ros2_opt/src/distributed_compute/autoware-distributed-parallel-humble/README.md)。
-
-## 维护团队
-
-由 `@IEIAuto/maintainers` 维护（见 [`.github/CODEOWNERS`](.github/CODEOWNERS)）。所有变更请通过功能分支与 Pull Request 提交。
